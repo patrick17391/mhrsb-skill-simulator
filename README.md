@@ -4,7 +4,9 @@
 
 Steam판을 기준으로 개발하는 장비 탐색 프로그램입니다. 시작 시 Ver.16 최종 콘텐츠의 기본 방어구와 일반 장식주를 불러옵니다. 예제는 탐색 검증용 가상 장비를 사용합니다.
 
-**현재 GitHub에서는 소스 코드와 가상 장비 예제를 이용할 수 있습니다. 다운로드용 Windows EXE는 아직 배포 전입니다.**
+**Windows 다운로드는 [GitHub Releases](https://github.com/patrick17391/mhrsb-skill-simulator/releases)에서 확인하세요.** `v0.1.0-beta`의 **Assets**에서 `MHRSB_Skill_Simulator_UI.exe`를 내려받아 실행하면 됩니다. 같은 페이지에서 패치 노트와 소스 코드도 확인할 수 있습니다.
+
+**지원 환경**은 Windows입니다. Linux용 빌드는 검토할 수 있으며, 실제 빌드와 실행은 아직 검증하지 않았습니다.
 
 ## 예제로 실행
 
