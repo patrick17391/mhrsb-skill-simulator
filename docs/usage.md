@@ -1,6 +1,6 @@
 # 사용 가이드
 
-아래는 몬스터 헌터 라이즈: 선브레이크 Steam판 Ver.16용 Windows 화면의 조작법입니다. [GitHub Releases](https://github.com/patrick17391/mhrsb-skill-simulator/releases)의 **Assets**에서 `MHRSB_Skill_Simulator_UI.exe`를 내려받아 실행하세요. 소스로 실행하는 경우 [README의 Windows 화면 직접 실행 안내](../README.md#windows-화면-직접-실행)를 참고하세요.
+아래는 몬스터 헌터 라이즈: 선브레이크 Steam판 Ver.16용 Windows 화면의 조작법입니다. [GitHub Releases](https://github.com/patrick17391/mhrsb-skill-simulator/releases)의 **Assets**에서 `MHRSB_Skill_Simulator.exe`를 내려받아 실행하세요. 소스로 실행하는 경우 [README의 Windows 화면 직접 실행 안내](../README.md#windows-화면-직접-실행)를 참고하세요.
 
 ## 첫 조합 찾기
 
