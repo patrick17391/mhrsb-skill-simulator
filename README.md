@@ -4,9 +4,19 @@
 
 Steam판을 기준으로 개발하는 장비 탐색 프로그램입니다. 시작 시 Ver.16 최종 콘텐츠의 기본 방어구와 일반 장식주를 불러옵니다. 예제는 탐색 검증용 가상 장비를 사용합니다.
 
-**Windows 다운로드는 [GitHub Releases](https://github.com/patrick17391/mhrsb-skill-simulator/releases)에서 확인하세요.** `v0.1.0-beta`의 **Assets**에서 `MHRSB_Skill_Simulator.exe`를 내려받아 실행하면 됩니다. 같은 페이지에서 패치 노트와 소스 코드도 확인할 수 있습니다.
+## 다운로드
 
-**지원 환경**은 Windows입니다. Linux용 빌드는 검토할 수 있으며, 실제 빌드와 실행은 아직 검증하지 않았습니다.
+[GitHub 베타 릴리스 v0.1.0-beta](https://github.com/patrick17391/mhrsb-skill-simulator/releases/tag/v0.1.0-beta)에서 실행 파일과 패치 노트를 확인할 수 있습니다. 배포 파일에는 한국어 장비 데이터가 포함되어 있습니다.
+
+| 환경 | 다운로드 | 실행 방법 |
+| --- | --- | --- |
+| Windows | [MHRSB_Skill_Simulator.exe](https://github.com/patrick17391/mhrsb-skill-simulator/releases/download/v0.1.0-beta/MHRSB_Skill_Simulator.exe) | 내려받은 EXE 파일을 실행합니다. |
+| Linux x86-64 (실험적) | [MHRSB_Skill_Simulator-linux-x86_64.AppImage](https://github.com/patrick17391/mhrsb-skill-simulator/releases/download/v0.1.0-beta/MHRSB_Skill_Simulator-linux-x86_64.AppImage) | 파일 속성에서 실행 권한을 허용한 뒤 실행합니다. |
+
+> [!WARNING]
+> Linux 빌드는 Ubuntu 22.04 x86-64 Docker에서 AppImage 추출 실행과 조합 검색을 확인했습니다. Steam Deck 실기와 일반 Linux 데스크톱의 FUSE 실행은 미검증입니다.
+
+[한국어 사용 가이드](docs/usage.md)에서 첫 조합 검색, 호석·괴이연성 방어구 가져오기, 결과 비교 방법을 확인할 수 있습니다.
 
 ## 예제로 실행
 
