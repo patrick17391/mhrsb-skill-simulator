@@ -4,19 +4,29 @@
 
 Steam판을 기준으로 개발하는 장비 탐색 프로그램입니다. 시작 시 Ver.16 최종 콘텐츠의 기본 방어구와 일반 장식주를 불러옵니다. 예제는 탐색 검증용 가상 장비를 사용합니다.
 
-## Windows 화면
+**현재 GitHub에서는 소스 코드와 가상 장비 예제를 이용할 수 있습니다. 다운로드용 Windows EXE는 아직 배포 전입니다.**
 
-`dist/MHRSB_Skill_Simulator_UI.exe`를 열면 방어구 레코드 1,560개, 일반 장식주 244종, 스킬 147개가 제공됩니다. 기본 목록은 전부 체크된 상태로 시작하며 장식주는 한 세트의 최대 슬롯 수인 21개를 가정합니다. 스킬 검색에서 필요한 스킬과 레벨을 선택하고 조합 검색을 누르면 부위별 장비와 장식주 위치가 표시됩니다. 빈 슬롯도 조건으로 지정할 수 있습니다. 추가 스킬 검색은 필수 조건을 유지할 때 스킬별로 더 올릴 수 있는 레벨을 보여 줍니다.
+## 예제로 실행
 
-스킬을 선택하면 레벨 입력칸 위아래의 넓은 화살표 버튼으로 레벨을 바로 바꿀 수 있습니다. 숫자를 직접 입력한 뒤 Enter 또는 조건 적용을 눌러도 됩니다. 레벨 0은 해당 조건을 해제합니다.
+저장소를 받은 뒤 프로젝트 폴더에서 아래 명령을 실행하세요. Python 3.10 기준이며, 가상 장비 예제는 게임 데이터 없이 실행할 수 있습니다.
 
-보유 장비 탭에서 항목 이름으로 검색하고 첫 열의 체크를 켜거나 끕니다. 부위·등급 필터는 목록에 보여 주는 방어구를 좁힙니다. 표시된 항목만 한꺼번에 포함하거나 제외할 수 있습니다. 실제 보유량을 반영하려면 장식주 행을 더블클릭해서 수량을 입력하고, 방어구 목록에서 보유 장비만 체크합니다. 헌터 선택이 자동이면 한 조합 안에서 남성·여성 전용 장비를 함께 사용하지 않습니다.
+```powershell
+python -X utf8 -m mhrsb examples/inventory.json
+```
 
-괴이연성이 가능한 방어구를 고르고 **괴이연성 추가**를 누른 다음, 게임에 표시된 최종 스킬과 슬롯을 입력합니다. 기본 장비와 연성 장비는 독립적으로 체크됩니다. 호석은 보유 장비에서 등록합니다. 체크 상태와 연성본은 상단 **저장**으로 보유 목록 JSON에 기록할 수 있습니다.
+## Windows 화면 직접 실행
 
-결과에서 방어구를 고정·제외할 수 있습니다. 마이 세트는 PC에 저장되고 텍스트로 내보낼 수 있습니다. 앱의 조합 검색은 현재 조건의 결과 한 세트를 표시합니다.
+게임 장비를 검색하려면 [기본 데이터 출처](#기본-데이터-출처)에서 안내하는 MHRice 스냅숏 `mhrice.json.xz`을 준비한 뒤 다음 명령을 프로젝트 폴더에서 실행하세요.
 
-소스에서 화면을 실행하려면 `python -X utf8 -m mhrsb.desktop`을 사용합니다. 실행 파일을 빌드하려면 Python 3.10 환경에 `ortools==9.14.6206`과 `pyinstaller==6.22.3`을 설치하고 프로젝트의 `build_desktop.ps1`을 실행합니다.
+```powershell
+python -X utf8 tools/build_steam_catalog.py mhrice.json.xz data/steam_inventory.json
+python -m pip install ortools==9.14.6206
+python -X utf8 -m mhrsb.desktop
+```
+
+창을 연 뒤에는 [한국어 사용 가이드](docs/usage.md)에서 장비 가져오기, 검색 조건 설정, 결과 비교 방법을 확인하세요. 이론 옵션을 사용하려면 아래 [이론 후보 추가](#이론-후보-추가) 절에 따라 이론 카탈로그도 생성합니다.
+
+개발 환경에서 EXE를 빌드하려면 카탈로그를 만든 뒤 PyInstaller를 설치하고 `build_desktop.ps1`을 실행하세요. 빌드한 PC의 `dist` 폴더에 실행 파일이 생성됩니다.
 
 ## 이론 후보 추가
 
@@ -36,12 +46,11 @@ python -X utf8 tools/build_theory_catalog.py mhrice.json.xz . data/steam_invento
 
 생성기는 고정 SHA-256을 확인하고, 에스피나스 아종 팔 방어구의 인게임 연성 기록 4개를 재현하며, 관측된 괴이호석을 방식별 알케미 추첨표의 스킬 자리·레벨과 대조합니다.
 
-## CLI 실행
+## CLI에서 솔버 선택
 
-Python 3.10으로 검증했습니다. 프로젝트 루트에서 실행합니다.
+CP-SAT나 MILP로 비교하려면 프로젝트 폴더에서 아래 명령을 실행하세요.
 
 ```powershell
-python -X utf8 -m mhrsb examples/inventory.json
 python -m pip install -r requirements-solvers.txt
 python -X utf8 -m mhrsb examples/inventory.json --solver cp-sat
 python -X utf8 -m mhrsb examples/inventory.json --solver milp
