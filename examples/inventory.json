@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "platform": "steam",
+  "dataset": "synthetic-fixture-v1",
+  "skill_model": "additive_v1",
+  "skill_caps": {
+    "공격": 7,
+    "약점 특효": 3,
+    "간파": 7,
+    "기절 내성": 3
+  },
+  "armor": {
+    "head": [
+      {
+        "id": "head-base",
+        "skills": {
+          "간파": 1
+        }
+      },
+      {
+        "id": "head-augmented-copy",
+        "skills": {
+          "간파": 2
+        }
+      }
+    ],
+    "chest": [
+      {
+        "id": "chest-base"
+      }
+    ],
+    "arms": [
+      {
+        "id": "arms-base"
+      }
+    ],
+    "waist": [
+      {
+        "id": "waist-base"
+      }
+    ],
+    "legs": [
+      {
+        "id": "legs-base"
+      }
+    ]
+  },
+  "talismans": [
+    {
+      "id": "talisman-owned",
+      "skills": {
+        "약점 특효": 2,
+        "기절 내성": 1
+      }
+    }
+  ],
+  "weapon_slots": [
+    4
+  ],
+  "decorations": [
+    {
+      "id": "attack-2",
+      "slot": 2,
+      "skills": {
+        "공격": 1
+      },
+      "owned": 2
+    },
+    {
+      "id": "attack-plus-4",
+      "slot": 4,
+      "skills": {
+        "공격": 2
+      },
+      "owned": 1
+    }
+  ],
+  "required_skills": {
+    "공격": 2,
+    "약점 특효": 2,
+    "기절 내성": 1
+  },
+  "optional_skills": {
+    "간파": {
+      "target": 3,
+      "weight": 2
+    }
+  }
+}
